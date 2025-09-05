@@ -26,22 +26,16 @@ module axi4_lite_tb;
       .ext_araddr_in(ext_araddr_in), .ext_arprot_in(ext_arprot_in)
   );
 
-  // Waves
-  initial begin
-    $dumpfile("AXI4_Lite_Test.vcd");
-    $dumpvars(0, axi4_lite_tb);
-  end
-
   // Clock: 50 MHz
   initial aclk = 1'b0;
   always #10 aclk = ~aclk;
 
-  // Simple cycle counter (for human-friendly logs)
+  // Simple cycle counter 
   integer cycle;
   initial cycle = 0;
   always @(posedge aclk) cycle = cycle + 1;
 
-  // --------------- Helper tasks (Verilog-2001) ---------------
+
 
   task tick; begin @(posedge aclk); end endtask
 
@@ -67,7 +61,7 @@ module axi4_lite_tb;
     end
   endtask
 
-  // AW handshake + payload check (descriptive)
+  // AW handshake + payload check 
   task wait_aw_hs_and_check;
     integer waited;
     begin
@@ -104,7 +98,7 @@ module axi4_lite_tb;
     end
   endtask
 
-  // W handshake + payload check (descriptive)
+  // W handshake + payload check 
   task wait_w_hs_and_check;
     integer waited;
     begin
@@ -138,7 +132,7 @@ module axi4_lite_tb;
     end
   endtask
 
-  // B handshake + response check (descriptive)
+  // B handshake + response check 
   task wait_b_hs_and_check;
     integer waited;
     begin
@@ -168,7 +162,7 @@ module axi4_lite_tb;
     end
   endtask
 
-  // AR handshake + payload check (descriptive)
+  // AR handshake + payload check 
   task wait_ar_hs_and_check;
     integer waited;
     begin
@@ -202,7 +196,7 @@ module axi4_lite_tb;
     end
   endtask
 
-  // R handshake + data/resp check (descriptive)
+  // R handshake + data/resp check 
   task wait_r_hs_and_check;
     input [31:0] exp_rdata;
     integer waited;
